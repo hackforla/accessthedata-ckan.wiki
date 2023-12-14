@@ -22,7 +22,7 @@ The [CKAN documentation](https://docs.ckan.org/en/2.10/contents.html) is well-ma
 When extending the base CKAN application, it's sometimes necessary to refer to the original CKAN code. For example, to extend an HTML template, you'll need to know the name of the template and the names of blocks used in it. We are currently extending [CKAN 2.10.1, which is available on GitHub](https://github.com/ckan/ckan/tree/ckan-2.10.1).
 
 # Local Development
-The main [README](https://github.com/hackforla/accessthedata-ckan/blob/main/README.md) is from the [CKAN Docker](https://github.com/ckan/ckan-docker) project that this repo was based on. It may eventually be updated, but it includes good information for getting the app running locally in docker. See the section on [Development Mode](https://github.com/hackforla/accessthedata-ckan/blob/main/README.md#development-mode): 
+The main [README](https://github.com/hackforla/accessthedata-ckan/blob/main/README.md) is from the [CKAN Docker](https://github.com/ckan/ckan-docker) project that this repo was based on. It may eventually be updated, but it includes good information for getting the app running locally in docker. See the section on [Development Mode](https://github.com/hackforla/accessthedata-ckan/blob/main/README.md#development-mode):
 
 To build the images:
 
@@ -32,6 +32,10 @@ To start the containers:
 
 	docker compose -f docker-compose.dev.yml up
 
+# Live Deployment
+
+For details about how Access the Data is deployed,
+see [Operations](https://github.com/hackforla/accessthedata-ckan/wiki/Operations)
 
 # Contributing code
 The main branch of the repository is `main`. [ATD did not require a `development` branch during the MVP phase, but it will become necessary once a deployed instance of the project exists.]
@@ -44,13 +48,13 @@ AtD is a CKAN extension, and all of the code modifying the app is located in [sr
 ## hack4laatd
 Within the main extension directory, the points of interest are:
 - [assets/style.css](https://github.com/hackforla/accessthedata-ckan/blob/main/src/ckanext-hack4laatd/ckanext/hack4laatd/assets/style.css). During MVP, styles were added to this single file for speed.
-- [templates](https://github.com/hackforla/accessthedata-ckan/tree/main/src/ckanext-hack4laatd/ckanext/hack4laatd/templates). Templates to override and extend the templates provided by CKAN. 
+- [templates](https://github.com/hackforla/accessthedata-ckan/tree/main/src/ckanext-hack4laatd/ckanext/hack4laatd/templates). Templates to override and extend the templates provided by CKAN.
 
 # CSS Styles
 During MVP CSS styles were managed in a single file, which was quick to iterate. Future phases of development may want to adopt a preprocessor (see [Assets](https://docs.ckan.org/en/2.10/contributing/frontend/assets.html) in CKAN's docs). CKAN is bundled with Bootstrap 5, and templates attempt to maintain the same conventions in classes.
 
 # Site Organization
-The routes and templates of the site are defined in the underlying CKAN code. Routes and controllers appear in the [views](https://github.com/ckan/ckan/tree/2.10/ckan/views) folder and the templates are in the [templates](https://github.com/ckan/ckan/tree/2.10/ckan/templates) folder. They are generally organized with Flask Blueprints listed below. 
+The routes and templates of the site are defined in the underlying CKAN code. Routes and controllers appear in the [views](https://github.com/ckan/ckan/tree/2.10/ckan/views) folder and the templates are in the [templates](https://github.com/ckan/ckan/tree/2.10/ckan/templates) folder. They are generally organized with Flask Blueprints listed below.
 
 ## Home
 The Home blueprint holds endpoints at the base of the app. These are the only endpoints that currently have design.
@@ -110,4 +114,3 @@ Blueprint for user management. Many of these endpoints relate to the logged-in u
 - `/user/reset` Form to reset a password.
 - `/user/followers/<id>` Users following another user.
 - `/user/<id>/api-tokens` Manage your api tokens.
-
